@@ -18,9 +18,7 @@ The domain is registered at Squarespace Domains and its DNS is managed in Cloudf
 All text lives in `src/App.jsx`. Most of it is in lists near the top of the file:
 
 - `HIGHLIGHTS`: the three big results in the Record section
-- `RECORD`: the record by topic; `true` marks an item **Done**, `false` marks it **Pushing for**
-- `TOWN_CODE`: the Town Code update list
-- `COMMITMENTS`: the Made / Kept / Continuing table
+- `COMMITMENTS`: the Made / Kept / Continuing table, also in the Record section
 - `CREDENTIALS`: the About section credentials
 - `LINKS`: donate, Google Forms and social media links
 
@@ -31,8 +29,8 @@ Wrap words in `**double asterisks**` to make them bold.
 Photos live in `public/images/` and are placed by name in `src/App.jsx`:
 
 - `town-hall.jpg`: top of the page
-- `residents.jpeg`: About section, next to the bio
-- `community.jpg`: veterans photo between the Record and Commitments sections
+- `family.jpg`: About section, next to the bio
+- `community.jpg`: veterans photo between the Record and About sections
 - `meeting.jpg`: Community part of the Record section
 
 To swap one, upload a new photo with the same filename. Keep each under about 1600px on the

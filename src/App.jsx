@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import {
-  Menu, X, Facebook, Instagram, ArrowRight, ArrowUpRight, Check,
+  Menu, X, Facebook, Instagram, ArrowRight, ArrowUpRight,
   Construction, Store, ShieldCheck, Leaf, CalendarDays, MapPin, Phone,
-  PiggyBank, Trees, Landmark, ScrollText, HeartHandshake,
+  Landmark, HeartHandshake,
 } from 'lucide-react';
 
 const img = (name) => `${import.meta.env.BASE_URL}images/${name}`;
@@ -20,14 +20,13 @@ const LINKS = {
 
 const NAV = [
   ['record', 'Record'],
-  ['commitments', 'Commitments'],
   ['about', 'About'],
   ['get-involved', 'Get Involved'],
 ];
 
 const FACTS = [
-  ['Elected', 'November 2023'],
-  ['Serving since', 'January 2024'],
+  ['First elected', '2023'],
+  ['Deputy Supervisor since', '2026'],
   ['Career', '20+ years in technology at Paychex and Xerox'],
   ['At home', 'Park Road Elementary parent'],
 ];
@@ -38,29 +37,29 @@ const COMMITMENTS = [
     icon: ShieldCheck,
     title: 'Public safety',
     made: 'Modernize emergency alerts and improve traffic safety.',
-    kept: "Promoted Monroe County's **Hyper-Reach** text and call alerts.",
+    kept: "Promoted Monroe County's **Hyper-Reach** emergency alerts and the free **rabies clinic** to more residents.",
     next: 'A **three-part plan on speeding**: infrastructure, education and enforcement. Exploring new **townwide emergency reporting tools**.',
   },
   {
     icon: Store,
     title: 'Economic development',
     made: 'Support small businesses and grow the tax base.',
-    kept: 'Town Code now allows **home businesses**, in-home childcare, **microbreweries** and mixed-use development on Monroe Avenue.',
+    kept: 'Town Code now allows **home businesses**, in-home childcare, **microbreweries**, mixed-use development on Monroe Avenue and more **senior living** options.',
     next: 'Partnerships with **developers and the Pittsford Chamber of Commerce** to ease the tax burden.',
   },
   {
     icon: Leaf,
     title: 'Environment',
     made: 'Energy efficiency and renewable energy.',
-    kept: 'Expanded **residential solar**, required **green infrastructure** for parking lots and preserved green space with cluster zoning.',
+    kept: 'Expanded **residential solar**, required **green infrastructure** for parking lots and preserved green space with cluster zoning and **viewshed protections**.',
     next: '**Energy-efficiency plans** for public buildings.',
   },
   {
     icon: Construction,
     title: 'Infrastructure',
     made: 'Sidewalks, road maintenance and community input on priorities.',
-    kept: "Secured **$265,000** for an accessible King's Bend Park.",
-    next: '**More sidewalks**, an updated **Active Transportation Plan**, road maintenance and a **pothole-reporting email**.',
+    kept: "Secured **$265,000** for an accessible King's Bend Park, with an **ADA-compliant playground**. **Park bathrooms now open in winter.**",
+    next: '**More sidewalks**, an updated **Active Transportation Plan**, road maintenance and a **pothole-reporting email**. **ADA-compliant playgrounds in all Pittsford parks** and a **wheelchair-accessible fishing platform**.',
   },
   {
     icon: Landmark,
@@ -92,77 +91,12 @@ const HIGHLIGHTS = [
   ['Unanimous', 'Disabled veterans', "Brought Monroe County Veterans Services' request for a property tax exemption for fully disabled veterans to the Board. Adopted October 2026."],
 ];
 
-// done: true = delivered; false = proposed or still pushing for it
-const RECORD = [
-  {
-    icon: PiggyBank,
-    title: 'Tax relief',
-    items: [
-      [true, 'Raised the **senior property tax exemption** from 50% to 65%.'],
-      [true, 'Won a **property tax exemption for fully disabled veterans**.'],
-      [false, 'Partnerships with **developers and the Pittsford Chamber of Commerce** to ease the tax burden on residents.'],
-    ],
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Public safety',
-    items: [
-      [false, 'A **three-part plan on speeding**: infrastructure, education and enforcement, including safety fixes at key intersections.'],
-      [false, '**More sidewalks** and an updated **Active Transportation Plan**.'],
-      [false, 'A **dedicated email for reporting potholes**, so residents can flag road problems quickly.'],
-      [true, 'Promoted the free **rabies clinic** and Monroe County’s **Hyper-Reach** emergency alerts to more residents.'],
-    ],
-  },
-  {
-    icon: Trees,
-    title: 'Parks and accessibility',
-    items: [
-      [true, 'Secured **$265,000 in state funding** for an accessible King’s Bend Park.'],
-      [true, 'An **ADA-compliant playground** at King’s Bend Park.'],
-      [false, '**ADA-compliant playgrounds across all Pittsford parks**, so children of all abilities can play safely.'],
-      [false, 'A **wheelchair-accessible fishing platform**.'],
-      [true, '**Park bathrooms open in winter** for families with young children and seniors.'],
-    ],
-  },
-  {
-    icon: Landmark,
-    title: 'Open, accountable government',
-    items: [
-      [true, '**Online dog license renewal**. It’s live.'],
-      [true, '**AI safety training for Town employees**, now part of the Town’s 2026 security training to protect residents’ data.'],
-      [false, '**All Town Hall information online**, so you don’t have to call or visit.'],
-      [false, '**Easy-to-navigate public documents** on the Town website.'],
-    ],
-  },
-];
-
-const TOWN_CODE = [
-  'Expanded **cluster zoning** to preserve green space while managing growth',
-  'Stronger **viewshed protections** for Pittsford’s scenic character',
-  '**Green infrastructure** required for parking lots',
-  '**Mixed commercial and residential** development on Monroe Avenue',
-  'More options for **senior living and flexible housing**',
-  '**Microbreweries and microdistilleries** allowed in mixed-use zones',
-  '**In-home childcare and home businesses** allowed',
-  'Expanded **residential solar**, on-site farm stands, dark skies and beekeeping',
-  'Stronger rules on **junk storage, fences and retaining walls**',
-];
-
 // Render **bold** spans inside a plain string
 function Rich({ text }) {
   return text.split(/\*\*(.+?)\*\*/).map((part, i) =>
     i % 2 ? <strong key={i} className="font-semibold text-ink">{part}</strong> : part
   );
 }
-
-function Status({ done }) {
-  return done ? (
-    <span className="kicker text-[0.6rem] inline-flex items-center gap-1 bg-blue text-paper px-1.5 py-0.5 rounded-sm"><Check size={11} strokeWidth={3} />Done</span>
-  ) : (
-    <span className="kicker text-[0.6rem] inline-flex items-center border border-line text-muted px-1.5 py-0.5 rounded-sm">Pushing for</span>
-  );
-}
-
 
 function Section({ id, kicker, title, children, className = '' }) {
   return (
@@ -265,19 +199,18 @@ export default function App() {
           <dl className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-px bg-line">
             {FACTS.map(([label, value]) => (
               <div key={label} className="bg-[#f1ebdd] py-6 px-5">
-                <dt className="kicker text-muted text-[0.65rem] mb-1">{label}</dt>
+                <dt className="kicker text-muted text-[0.65rem] mb-1 min-h-[3em] sm:min-h-0">{label}</dt>
                 <dd className="font-serif text-lg leading-snug">{value}</dd>
               </div>
             ))}
           </dl>
         </section>
 
-        {/* Record */}
+        {/* Record: headline results, then promises made, kept and continuing */}
         <section id="record" className="py-20 md:py-28 bg-parchment/60 border-b border-line">
           <div className="max-w-6xl mx-auto px-5">
             <p className="kicker text-red mb-3">Delivering for Pittsford</p>
-            <h2 className="font-display text-5xl md:text-7xl leading-none mb-6">Less talk, <em className="font-serif italic text-blue whitespace-nowrap">more do.</em></h2>
-            <p className="text-lg text-muted max-w-2xl mb-14">My record on the Town Board, issue by issue.</p>
+            <h2 className="font-display text-5xl md:text-7xl leading-none mb-14">Less talk, <em className="font-serif italic text-blue whitespace-nowrap">more action.</em></h2>
 
             {/* Headline results */}
             <div className="grid md:grid-cols-3 gap-x-10 gap-y-10 mb-20">
@@ -290,41 +223,35 @@ export default function App() {
               ))}
             </div>
 
-            {/* Full record by topic */}
-            <div className="grid md:grid-cols-2 gap-x-14 gap-y-12 mb-16">
-              {RECORD.map(({ icon: Icon, title, items }) => (
-                <article key={title}>
-                  <h3 className="flex items-center gap-3 font-display text-3xl border-b border-ink pb-3 mb-2">
-                    <Icon className="text-blue shrink-0" size={24} strokeWidth={1.5} aria-hidden="true" />{title}
-                  </h3>
-                  <ul>
-                    {items.map(([done, text]) => (
-                      <li key={text} className="py-3 border-b border-line">
-                        <div className="mb-1.5"><Status done={done} /></div>
-                        <p className="text-muted leading-relaxed"><Rich text={text} /></p>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
+            {/* Commitments */}
+            <div id="commitments" className="mb-20">
+              <h3 className="font-display text-4xl md:text-5xl leading-tight mb-4">Made. Kept. <em className="font-serif italic text-blue whitespace-nowrap">Continuing.</em></h3>
+              <p className="text-lg text-muted max-w-2xl mb-10">Promises from my 2023 campaign, and how I've followed through.</p>
+          <div className="hidden md:grid grid-cols-[13rem_1fr_1fr_1fr] gap-8 kicker text-[0.65rem] text-muted pb-3 border-b-2 border-ink">
+            <span>Commitment</span><span>Promised in 2023</span><span className="text-blue">Kept</span><span className="text-red">Continuing</span>
+          </div>
+          <div>
+            {COMMITMENTS.map(({ icon: Icon, title, made, kept, next }) => (
+              <article key={title} className="grid md:grid-cols-[13rem_1fr_1fr_1fr] gap-x-8 gap-y-3 py-7 border-b border-line first:border-t-2 first:border-t-ink md:first:border-t-0">
+                <h4 className="flex items-center gap-3 font-display text-2xl leading-tight">
+                  <Icon className="text-blue shrink-0" size={22} strokeWidth={1.5} aria-hidden="true" />{title}
+                </h4>
+                <div>
+                  <p className="md:hidden kicker text-[0.6rem] text-muted mb-1">Promised in 2023</p>
+                  <p className="font-serif italic text-ink/80 leading-relaxed">{made}</p>
+                </div>
+                <div className="md:border-l-2 md:border-blue md:pl-4">
+                  <p className="md:hidden kicker text-[0.6rem] text-blue mb-1">Kept</p>
+                  <p className="text-muted leading-relaxed"><Rich text={kept} /></p>
+                </div>
+                <div className="md:border-l-2 md:border-red md:pl-4">
+                  <p className="md:hidden kicker text-[0.6rem] text-red mb-1">Continuing</p>
+                  <p className="text-muted leading-relaxed"><Rich text={next} /></p>
+                </div>
+              </article>
+            ))}
+          </div>
             </div>
-
-            {/* Town Code */}
-            <article className="bg-paper border border-line p-7 md:p-10 mb-16">
-              <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-6">
-                <h3 className="flex items-center gap-3 font-display text-3xl">
-                  <ScrollText className="text-blue shrink-0" size={24} strokeWidth={1.5} aria-hidden="true" />Updating our Town Code
-                </h3>
-                <p className="text-sm text-muted md:max-w-sm md:text-right">With fellow Board members and the Town’s zoning team</p>
-              </div>
-              <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8">
-                {TOWN_CODE.map((t) => (
-                  <li key={t} className="py-3 border-t border-line text-muted leading-relaxed pl-5 relative">
-                    <span className="absolute left-0 top-[1.45em] w-2 h-px bg-red" aria-hidden="true" /><Rich text={t} />
-                  </li>
-                ))}
-              </ul>
-            </article>
 
             {/* Community + meetings */}
             <div className="grid lg:grid-cols-[1.25fr_1fr] gap-12 lg:gap-16">
@@ -369,41 +296,12 @@ export default function App() {
           <figcaption className="mt-3 text-sm text-muted">With veterans in our community</figcaption>
         </figure>
 
-        {/* Commitments */}
-        <Section id="commitments" kicker="Accountability" title={<>Made. Kept. <em className="font-serif italic text-blue whitespace-nowrap">Continuing.</em></>}>
-          <p className="text-lg text-muted max-w-2xl -mt-6 mb-12">Promises from my 2023 campaign, and how I've followed through.</p>
-          <div className="hidden md:grid grid-cols-[13rem_1fr_1fr_1fr] gap-8 kicker text-[0.65rem] text-muted pb-3 border-b-2 border-ink">
-            <span>Commitment</span><span>Promised in 2023</span><span className="text-blue">Kept</span><span className="text-red">Continuing</span>
-          </div>
-          <div>
-            {COMMITMENTS.map(({ icon: Icon, title, made, kept, next }) => (
-              <article key={title} className="grid md:grid-cols-[13rem_1fr_1fr_1fr] gap-x-8 gap-y-3 py-7 border-b border-line first:border-t-2 first:border-t-ink md:first:border-t-0">
-                <h3 className="flex items-center gap-3 font-display text-2xl leading-tight">
-                  <Icon className="text-blue shrink-0" size={22} strokeWidth={1.5} aria-hidden="true" />{title}
-                </h3>
-                <div>
-                  <p className="md:hidden kicker text-[0.6rem] text-muted mb-1">Promised in 2023</p>
-                  <p className="font-serif italic text-ink/80 leading-relaxed">{made}</p>
-                </div>
-                <div className="md:border-l-2 md:border-blue md:pl-4">
-                  <p className="md:hidden kicker text-[0.6rem] text-blue mb-1">Kept</p>
-                  <p className="text-muted leading-relaxed"><Rich text={kept} /></p>
-                </div>
-                <div className="md:border-l-2 md:border-red md:pl-4">
-                  <p className="md:hidden kicker text-[0.6rem] text-red mb-1">Continuing</p>
-                  <p className="text-muted leading-relaxed"><Rich text={next} /></p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </Section>
-
         {/* About */}
         <Section id="about" kicker="About" title="A neighbor first.">
           <div className="grid md:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-16 items-start">
             <figure>
-              <img src={img('residents.jpeg')} alt="Naveen with his wife Kate and their children Neel and Leela"
-                className="w-full aspect-[4/5] object-cover" style={{ objectPosition: 'center 35%' }} loading="lazy" />
+              <img src={img('family.jpg')} alt="Naveen with his wife Kate and their children Neel and Leela in their kitchen at home"
+                className="w-full aspect-[4/5] object-cover" style={{ objectPosition: 'center top' }} loading="lazy" />
               <figcaption className="mt-3 text-sm text-muted">With Kate, Neel and Leela</figcaption>
             </figure>
             <div>

@@ -44,10 +44,12 @@ Also keep these working:
 - **Use only facts Naveen has provided.** Never invent accomplishments, numbers, quotes or endorsements.
   If something is unclear, ask.
 - Title line: "Deputy Supervisor · Town Board Member", with "Pittsford, New York" on its own line.
-- Elected November 2023, serving since January 2024. On the ballot **Tuesday, November 2, 2027**.
+- First elected in 2023; Deputy Supervisor since 2026. Show just those years (no "January 2024"; two dates confused readers). On the ballot **Tuesday, November 2, 2027**.
 - Has lived in Pittsford since 2018, with his wife Kate and children Neel and Leela (Park Road Elementary).
-- Record items in `RECORD` (in `src/App.jsx`) are `true` = **Done** and `false` = **Pushing for**.
-  Mark something Done only when Naveen says it's done.
+- The Record section is one place: three headline results (`HIGHLIGHTS`) and the
+  "Made. Kept. Continuing." table (`COMMITMENTS`). Don't bring back a separate list that repeats it.
+  Move something to **Kept** only when Naveen says it's done.
+- Slogan: "Less talk, more action." (not "more do").
 - Commitments table columns: "Promised in 2023 / Kept / **Continuing**" (not "Coming up").
 - Career line: **no hard numbers** (no employee counts or budgets). Forty Under 40 has **no year**.
 - Spelling: "WXXI/Little Theatre"; "Coalition for Asian American Children and Families".

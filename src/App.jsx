@@ -301,7 +301,7 @@ export default function App() {
           <div className="grid md:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-16 items-start">
             <figure>
               <img src={img('family.jpg')} alt="Naveen with his wife Kate and their children Neel and Leela in their kitchen at home"
-                className="w-full aspect-[4/5] object-cover" style={{ objectPosition: 'center top' }} loading="lazy" />
+                className="w-full aspect-[4/5] object-cover" style={{ objectPosition: 'center' }} loading="lazy" />
               <figcaption className="mt-3 text-sm text-muted">With Kate, Neel and Leela</figcaption>
             </figure>
             <div>
